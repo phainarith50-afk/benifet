@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benefits Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Login Page Container -->
+  <div id="login-container"></div>
+
+  <!-- Main App Shell -->
+  <div id="app">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">🏥</div>
+        <div>
+          <div class="sidebar-title">Benefits Portal</div>
+          <div class="sidebar-subtitle">Employee Health</div>
+        </div>
+      </div>
+      
+      <div class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Overview</div>
+          <button class="nav-item active" data-page="dashboard">
+            <span class="nav-icon">📊</span> Dashboard
+          </button>
+        </div>
+        
+        <div class="nav-section">
+          <div class="nav-section-title">Directory</div>
+          <button class="nav-item" data-page="employees">
+            <span class="nav-icon">👥</span> Employee Directory
+          </button>
+          <button class="nav-item" data-page="staff">
+            <span class="nav-icon">📋</span> Staff List
+          </button>
+        </div>
+        
+        <div class="nav-section">
+          <div class="nav-section-title">Benefits & Claims</div>
+          <button class="nav-item" data-page="benefits">
+            <span class="nav-icon">📄</span> Benefits Plan
+          </button>
+          <button class="nav-item" data-page="claims">
+            <span class="nav-icon">💳</span> Claims Dashboard
+          </button>
+          <button class="nav-item" data-page="new-claim">
+            <span class="nav-icon">➕</span> Submit Claim
+          </button>
+        </div>
+      </div>
+      
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="nav-user-avatar">?</div>
+          <div>
+            <div class="user-name" id="nav-user-name">User</div>
+            <div class="user-role" id="nav-user-role">Role</div>
+          </div>
+          <button class="btn-logout" id="btn-logout" title="Logout">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button id="mobile-menu-btn" class="btn btn-secondary btn-sm" style="display:none">☰</button>
+      <div>
+        <div class="page-title" id="topbar-title">Dashboard</div>
+        <div class="page-subtitle" id="topbar-subtitle">Overview & Statistics</div>
+      </div>
+      <div class="topbar-actions">
+        <!-- Global actions can go here -->
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="main-container">
+      <!-- Dynamic content loads here -->
+    </main>
+
+  </div>
+
+  <!-- Detail Modal Container -->
+  <div class="modal-overlay" id="detail-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Employee Details</div>
+        <button class="modal-close" onclick="EmployeeDetailPage.close()">✕</button>
+      </div>
+      <div id="detail-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Load Scripts -->
+  <script src="utils.js"></script>
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script src="page-login.js"></script>
+  <script src="page-dashboard.js"></script>
+  <script src="page-employees.js"></script>
+  <script src="page-benefits.js"></script>
+  <script src="page-new-claim.js"></script>
+  <script src="page-claims.js"></script>
+  <script src="page-staff.js"></script>
+  <script src="app.js"></script>
+  
+  <script>
+    // Inject the login page initially into the container
+    document.getElementById('login-container').innerHTML = LoginPage.render();
+  </script>
+
+</body>
+</html>
